@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.aistudio.aunotes.mstrly",
+      "sha256_cert_fingerprints": [
+        "4C:24:F9:92:D7:C4:4D:46:D5:C7:99:AC:D5:0F:95:BC:7F:BB:52:09:3F:BD:9D:9C:BC:30:55:C2:6D:CB:F7:92",
+        "3D:B7:61:CA:D9:42:E6:CA:C1:F2:6A:09:79:61:54:4A:0F:62:2C:51:CD:4D:08:0F:63:DF:BE:AD:D9:50:32:11"
+      ]
+    }
+  }
+]
