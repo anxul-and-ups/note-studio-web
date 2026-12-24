@@ -1,0 +1,17 @@
+{
+  "isLive": false,
+  "versionCode": 1,
+  "versionName": "1.0",
+  "releaseDate": "2026-12-24",
+  "apkUrl": "https://github.com/anxul-and-ups/note-studio-web/releases/latest/download/NoteStudio.apk",
+  "apkSize": "20 MB",
+  "forceUpdate": false,
+  "minSupportedVersionCode": 1,
+  "changelog": [
+    "Initial public release of Note Studio",
+    "Local-first rich editor with tables, checklists, code blocks, and PDF export",
+    "Bring-Your-Own-Key AI Agent workspace with multi-provider support",
+    "Encrypted .ns backup, optional Google Drive sync, and hybrid note sharing"
+  ],
+  "announcement": ""
+}

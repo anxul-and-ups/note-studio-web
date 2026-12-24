@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Note Studio</title>
+  <style>
+    :root {
+      --bg: #eef1f6;
+      --ink: #181c24;
+      --muted: #5a6475;
+      --accent: #d94646;
+      --shadow-dark: #cfd5e0;
+      --shadow-light: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.65; padding: 24px 16px 48px;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 22px; gap: 10px;
+    }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none; color: var(--ink); font-size: 13.5px; font-weight: 700;
+      padding: 9px 15px; border-radius: 999px; background: var(--bg);
+      box-shadow: 4px 4px 10px var(--shadow-dark), -4px -4px 10px var(--shadow-light);
+    }
+    .doc {
+      background: var(--bg); border-radius: 26px; padding: 30px 26px;
+      box-shadow: 12px 12px 26px var(--shadow-dark), -12px -12px 26px var(--shadow-light);
+    }
+    .kicker {
+      display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: 0.09em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+    }
+    h1 { font-size: 28px; font-weight: 850; letter-spacing: -0.03em; margin-bottom: 6px; }
+    .meta { font-size: 13px; color: var(--muted); margin-bottom: 22px; }
+    .summary-box {
+      background: #e6eaf1; border-radius: 16px; padding: 15px 18px;
+      box-shadow: inset 3px 3px 7px #d4dae4, inset -3px -3px 7px #ffffff;
+      font-size: 14px; color: #2a3140; margin-bottom: 24px;
+    }
+    h2 {
+      font-size: 17px; font-weight: 800; color: var(--ink);
+      margin: 24px 0 8px; padding-left: 11px; border-left: 3.5px solid var(--accent);
+    }
+    p { font-size: 14.5px; color: #313949; margin-bottom: 10px; }
+    ul { margin: 8px 0 12px 20px; }
+    li { font-size: 14px; color: #313949; margin-bottom: 6px; }
+    strong { color: var(--ink); }
+    a.mail { color: var(--accent); font-weight: 700; text-decoration: none; }
+    .foot {
+      margin-top: 26px; padding-top: 16px; border-top: 1px solid #d5dce6;
+      font-size: 13px; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back-link" href="index.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+        </svg>
+        Back to Note Studio
+      </a>
+    </div>
+
+    <main class="doc">
+      <div class="kicker">Privacy Policy</div>
+      <h1>Note Studio Privacy Policy</h1>
+      <div class="meta">Effective Date: December 24, 2026 &bull; Developer: Anshul Yadav</div>
+
+      <div class="summary-box">
+        <strong>Plain Summary:</strong> Note Studio is built as a local-first app. Your notes, folders, drawings, PIN locks, and API keys stay on your device. The developer does not run any backend server to collect, read, sell, or track your personal notes or usage.
+      </div>
+
+      <h2>1. Local-First Data Storage</h2>
+      <p>All notes, checklists, folders, attachments, drawings, Security Vault locks, alarms, and app preferences are stored locally on your Android device. Note Studio does not require account registration and does not transmit your private notes to any developer-owned database.</p>
+
+      <h2>2. AI Features &amp; Bring-Your-Own-Key (BYOK)</h2>
+      <p>Note Studio lets you enter your own API keys for third-party AI providers (such as Google Gemini, Anthropic Claude, OpenAI, OpenRouter, or custom OpenAI-compatible endpoints).</p>
+      <ul>
+        <li>Your API keys are saved strictly on your device inside local app preferences and are never sent to the developer.</li>
+        <li>When you actively send a prompt, voice dictation, image, PDF, or live camera/screen frame inside the AI workspace, that data is sent directly from your device to the AI provider you selected.</li>
+        <li>Your interactions with third-party AI providers are governed by that provider's own privacy policy and terms.</li>
+      </ul>
+
+      <h2>3. Device Permissions &amp; Why They Are Used</h2>
+      <p>Permissions are requested only when you use the corresponding feature:</p>
+      <ul>
+        <li><strong>Microphone (RECORD_AUDIO):</strong> Used for voice dictation and Live Voice AI sessions while the microphone is active.</li>
+        <li><strong>Camera (CAMERA):</strong> Used when you take photos for notes, scan documents, or enable Live Camera vision in AI mode.</li>
+        <li><strong>Storage &amp; Media Audio (READ_EXTERNAL_STORAGE / READ_MEDIA_AUDIO):</strong> Used to import/export notes, PDFs, HTML files, encrypted .ns backups, and select custom alarm ringtones.</li>
+        <li><strong>Biometric Hardware (USE_BIOMETRIC):</strong> Used locally via Android BiometricPrompt to unlock your Security Vault; biometric data never leaves your phone.</li>
+        <li><strong>Alarms, Notifications &amp; Boot (SCHEDULE_EXACT_ALARM, POST_NOTIFICATIONS, USE_FULL_SCREEN_INTENT, RECEIVE_BOOT_COMPLETED):</strong> Used to fire scheduled note reminders and restore active alarms after a device reboot.</li>
+        <li><strong>Display Over Other Apps (SYSTEM_ALERT_WINDOW):</strong> Used only when you launch the optional Floating Small Window note overlay.</li>
+        <li><strong>Screen Capture (MEDIA_PROJECTION):</strong> Used only when you explicitly start Screen Share inside Live Voice mode and stops immediately when you end it.</li>
+        <li><strong>Internet &amp; Network State:</strong> Used for your BYOK AI requests, optional live web search, optional Google Drive backups, and checking static app updates.</li>
+      </ul>
+
+      <h2>4. Optional Google Drive Backup &amp; Hybrid Sharing</h2>
+      <p>If you choose to connect your Google Drive account:</p>
+      <ul>
+        <li>Full encrypted <code>.ns</code> backups are stored directly inside your own Google Drive account.</li>
+        <li>When you create a Cloud Share link, a shareable copy is uploaded to your Google Drive with an expiry timer (such as 24 hours). Quick Note links encode note data inside the link fragment.</li>
+        <li>You can disconnect Google Drive or delete your backup files from your Drive at any time.</li>
+      </ul>
+
+      <h2>5. In-App Update Checks</h2>
+      <p>To notify you when a new version of Note Studio is released, the app reads a static public <code>update.json</code> file hosted on GitHub Pages. No personal data, advertising ID, analytics profile, or note content is uploaded during update checks.</p>
+
+      <h2>6. Data Control &amp; Deletion</h2>
+      <p>You have complete control over your data. You can delete individual notes, clear AI memory, empty the Recycle Bin, wipe local files from <strong>Settings &rarr; Your Material</strong>, or uninstall the app to remove all local app data from your device.</p>
+
+      <h2>7. Children's Privacy</h2>
+      <p>Note Studio does not knowingly collect personal information from children or any other users on developer servers.</p>
+
+      <h2>8. Changes to This Policy</h2>
+      <p>If Note Studio adds new capabilities that change how data is handled, this Privacy Policy will be updated on this page with a revised effective date.</p>
+
+      <h2>9. Contact the Developer</h2>
+      <p>If you have any questions, feedback, or privacy concerns regarding Note Studio, contact:</p>
+      <p><strong>Anshul Yadav</strong><br />Email: <a class="mail" href="mailto:notestudio.official@gmail.com">notestudio.official@gmail.com</a></p>
+
+      <div class="foot">Note Studio &bull; Package: com.aistudio.aunotes.mstrly &bull; Local-First Android Workspace</div>
+    </main>
+  </div>
+</body>
+</html>

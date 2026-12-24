@@ -5,38 +5,110 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Note Studio — Shared Note</title>
   <style>
+    :root {
+      --bg: #eef1f6;
+      --ink: #181c24;
+      --muted: #5a6475;
+      --accent: #d94646;
+      --accent-dark: #b92d2d;
+      --shadow-dark: #cfd5e0;
+      --shadow-light: #ffffff;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: #eef1f5; color: #1e242c; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    body {
+      background: var(--bg); color: var(--ink);
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+    }
     .card {
-      background: #eef1f5;
-      max-width: 420px; width: 100%; border-radius: 26px; padding: 28px 24px;
-      box-shadow: 10px 10px 22px #cfd5dc, -10px -10px 22px #ffffff;
+      background: var(--bg);
+      max-width: 440px; width: 100%; border-radius: 28px; padding: 30px 24px 24px;
+      box-shadow: 12px 12px 26px var(--shadow-dark), -12px -12px 26px var(--shadow-light);
       text-align: center;
     }
-    .badge { display: inline-block; font-size: 12px; font-weight: 600; color: #4a6cf7; background: #e3e8ff; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; }
-    h1 { font-size: 22px; margin-bottom: 8px; }
-    p { font-size: 14px; color: #5c6675; line-height: 1.5; margin-bottom: 18px; }
-    .meta { background: #e5e9ef; border-radius: 14px; padding: 12px; font-size: 13px; color: #3d4654; margin-bottom: 20px; text-align: left; }
-    .meta div { margin: 4px 0; }
-    .btn {
-      display: block; width: 100%; padding: 13px 16px; border-radius: 14px;
-      text-decoration: none; font-weight: 600; font-size: 15px; margin-bottom: 12px; border: none; cursor: pointer;
+    .brand-row {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-bottom: 14px; color: var(--accent); font-weight: 800; font-size: 14px;
     }
-    .btn-primary { background: #4a6cf7; color: #fff; box-shadow: 4px 4px 12px #c2cbe0; }
-    .btn-secondary { background: #eef1f5; color: #1e242c; box-shadow: 5px 5px 10px #cfd5dc, -5px -5px 10px #ffffff; }
+    .badge {
+      display: inline-block; font-size: 12px; font-weight: 700;
+      color: var(--accent); background: #e6eaf1;
+      box-shadow: inset 3px 3px 6px #d4dae4, inset -3px -3px 6px #ffffff;
+      padding: 6px 13px; border-radius: 999px; margin-bottom: 14px;
+    }
+    h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+    p { font-size: 14px; color: var(--muted); line-height: 1.55; margin-bottom: 18px; }
+    .meta {
+      background: #e6eaf1;
+      box-shadow: inset 3px 3px 7px #d4dae4, inset -3px -3px 7px #ffffff;
+      border-radius: 16px; padding: 13px 14px; font-size: 13px; color: #313949;
+      margin-bottom: 20px; text-align: left;
+    }
+    .meta-row { margin: 4px 0; word-break: break-word; }
+    .btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 13px 16px; border-radius: 15px;
+      text-decoration: none; font-weight: 700; font-size: 14.5px;
+      margin-bottom: 12px; border: none; cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #ffffff;
+      box-shadow: 5px 5px 14px rgba(217, 70, 70, 0.30), -3px -3px 10px var(--shadow-light);
+    }
+    .btn-secondary {
+      background: var(--bg); color: var(--ink);
+      box-shadow: 5px 5px 12px var(--shadow-dark), -5px -5px 12px var(--shadow-light);
+    }
+    .apk-meta { font-size: 11.5px; color: var(--muted); margin: -4px 0 14px; }
+    .footer {
+      margin-top: 14px; padding-top: 14px; border-top: 1px solid #d9dfe9;
+      font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 6px;
+    }
+    .footer-links { display: flex; justify-content: center; gap: 14px; }
+    .footer a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .footer a:hover { color: var(--ink); }
     .hidden { display: none; }
   </style>
 </head>
 <body>
   <div class="card">
-    <div class="badge" id="badge">Note Studio Share</div>
+    <div class="brand-row">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="8" y1="13" x2="16" y2="13"/>
+        <line x1="8" y1="17" x2="13" y2="17"/>
+      </svg>
+      <span>Note Studio</span>
+    </div>
+    <div><span class="badge" id="badge">Shared Note</span></div>
     <h1 id="title">Shared Note Ready</h1>
-    <p id="desc">Tap below to open this note directly in Note Studio, or download the APK if you don't have it installed.</p>
+    <p id="desc">Tap below to open this note directly inside Note Studio, or download the APK in one tap if you do not have the app yet.</p>
+
     <div class="meta hidden" id="metaBox"></div>
+
     <a id="openBtn" class="btn btn-primary" href="#">Open in Note Studio</a>
-    <a id="downloadNsBtn" class="btn btn-secondary hidden" href="#" target="_blank">Download .ns File</a>
-    <a id="apkBtn" class="btn btn-secondary" href="https://github.com/anxul-and-ups/test-au-notes/releases/latest" target="_blank">Download Note Studio APK</a>
+    <a id="downloadNsBtn" class="btn btn-secondary hidden" href="#" target="_blank" rel="noopener">Download .ns File</a>
+    <a id="apkBtn" class="btn btn-secondary" href="https://github.com/anxul-and-ups/note-studio-web/releases/latest/download/NoteStudio.apk">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      <span id="apkBtnText">Download Note Studio APK</span>
+    </a>
+    <div class="apk-meta" id="apkMeta">Direct APK download for Android</div>
+
+    <div class="footer">
+      <div>Developed by <strong>Anshul Yadav</strong></div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
   </div>
+
   <script>
     const params = new URLSearchParams(window.location.search);
     const driveId = params.get("drive");
@@ -44,31 +116,77 @@
     const exp = params.get("exp");
     const hash = window.location.hash;
 
+    const badgeEl = document.getElementById("badge");
     const titleEl = document.getElementById("title");
     const descEl = document.getElementById("desc");
     const metaBox = document.getElementById("metaBox");
     const openBtn = document.getElementById("openBtn");
     const downloadNsBtn = document.getElementById("downloadNsBtn");
 
+    function addMetaRow(label, value) {
+      const div = document.createElement("div");
+      div.className = "meta-row";
+      const strong = document.createElement("strong");
+      strong.textContent = label + ": ";
+      div.appendChild(strong);
+      div.appendChild(document.createTextNode(value));
+      metaBox.appendChild(div);
+    }
+
+    function buildAppOpenHref() {
+      const isAndroid = /Android/i.test(navigator.userAgent);
+      if (isAndroid) {
+        const clean = window.location.host + window.location.pathname + window.location.search + window.location.hash;
+        return "intent://" + clean + "#Intent;scheme=https;package=com.aistudio.aunotes.mstrly;end";
+      }
+      return window.location.href;
+    }
+
     if (exp && Number(exp) < Date.now()) {
-      document.getElementById("badge").textContent = "Link Expired";
+      badgeEl.textContent = "Link Expired";
       titleEl.textContent = "This note link has expired";
       descEl.textContent = "The sender set an expiry timer on this shared note.";
       openBtn.classList.add("hidden");
     } else if (driveId) {
       metaBox.classList.remove("hidden");
-      metaBox.innerHTML =
-        `<div><strong>Type:</strong> Cloud Note (.ns via Drive)</div>` +
-        (by ? `<div><strong>Shared by:</strong> ${by}</div>` : "") +
-        (exp ? `<div><strong>Expires:</strong> ${new Date(Number(exp)).toLocaleString()}</div>` : "");
-      openBtn.href = window.location.href;
-      downloadNsBtn.href = `https://drive.google.com/uc?export=download&id=${encodeURIComponent(driveId)}`;
+      addMetaRow("Type", "Cloud Note (.ns via Drive)");
+      if (by) addMetaRow("Shared by", by);
+      if (exp) addMetaRow("Expires", new Date(Number(exp)).toLocaleString());
+      openBtn.href = buildAppOpenHref();
+      downloadNsBtn.href = "https://drive.google.com/uc?export=download&id=" + encodeURIComponent(driveId);
       downloadNsBtn.classList.remove("hidden");
     } else if (hash && hash.length > 1) {
       metaBox.classList.remove("hidden");
-      metaBox.innerHTML = `<div><strong>Type:</strong> Quick Note (Instant Link)</div>` + (by ? `<div><strong>Shared by:</strong> ${by}</div>` : "");
-      openBtn.href = window.location.href;
+      addMetaRow("Type", "Quick Note (Instant Link)");
+      if (by) addMetaRow("Shared by", by);
+      openBtn.href = buildAppOpenHref();
+    } else {
+      badgeEl.textContent = "Note Studio";
+      titleEl.textContent = "Get Note Studio for Android";
+      descEl.textContent = "Private local-first notes, PDF studio, encrypted .ns backups, and BYOK AI workspace.";
+      openBtn.classList.add("hidden");
     }
+
+    // Dynamically load latest direct APK download link from update.json
+    fetch("update.json?t=" + Date.now(), { cache: "no-store" })
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (!data) return;
+        const apkBtn = document.getElementById("apkBtn");
+        if (data.apkUrl && data.apkUrl.trim()) {
+          apkBtn.href = data.apkUrl.trim();
+        }
+        if (data.versionName) {
+          document.getElementById("apkBtnText").textContent = "Download Note Studio v" + data.versionName;
+        }
+        const parts = [];
+        if (data.versionName) parts.push("v" + data.versionName);
+        if (data.apkSize) parts.push(data.apkSize);
+        if (parts.length) {
+          document.getElementById("apkMeta").textContent = "Direct APK download • " + parts.join(" • ");
+        }
+      })
+      .catch(() => {});
   </script>
 </body>
 </html>
