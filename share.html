@@ -42,9 +42,58 @@
       background: #e6eaf1;
       box-shadow: inset 3px 3px 7px #d4dae4, inset -3px -3px 7px #ffffff;
       border-radius: 16px; padding: 13px 14px; font-size: 13px; color: #313949;
-      margin-bottom: 20px; text-align: left;
+      margin-bottom: 16px; text-align: left;
     }
     .meta-row { margin: 4px 0; word-break: break-word; }
+
+    /* Shared Note Preview with progressive bottom blur & fade */
+    .preview-wrap {
+      position: relative;
+      background: #e6eaf1;
+      box-shadow: inset 3px 3px 7px #d4dae4, inset -3px -3px 7px #ffffff;
+      border-radius: 16px;
+      padding: 14px 15px 22px;
+      margin-bottom: 18px;
+      text-align: left;
+      max-height: 178px;
+      min-height: 92px;
+      overflow: hidden;
+    }
+    .preview-note-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 6px;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+    .preview-note-body {
+      font-size: 13.5px;
+      color: #2c3442;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .preview-blur {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 96px;
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 1) 100%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 1) 100%);
+    }
+    .preview-fade {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 88px;
+      pointer-events: none;
+      background: linear-gradient(to bottom, rgba(230, 234, 241, 0) 0%, rgba(230, 234, 241, 0.72) 58%, rgba(230, 234, 241, 1) 100%);
+    }
+
     .btn {
       display: flex; align-items: center; justify-content: center; gap: 8px;
       width: 100%; padding: 13px 16px; border-radius: 15px;
@@ -88,9 +137,16 @@
 
     <div class="meta hidden" id="metaBox"></div>
 
+    <div class="preview-wrap hidden" id="previewWrap" aria-label="Shared note preview">
+      <div class="preview-note-title hidden" id="previewTitle"></div>
+      <div class="preview-note-body" id="previewBody"></div>
+      <div class="preview-blur"></div>
+      <div class="preview-fade"></div>
+    </div>
+
     <a id="openBtn" class="btn btn-primary" href="#">Open in Note Studio</a>
     <a id="downloadNsBtn" class="btn btn-secondary hidden" href="#" target="_blank" rel="noopener">Download .ns File</a>
-    <a id="apkBtn" class="btn btn-secondary" href="https://github.com/anxul-and-ups/note-studio-web/releases/latest/download/NoteStudio.apk">
+    <a id="apkBtn" class="btn btn-secondary" href="index.html">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
         <polyline points="7 10 12 15 17 10"/>
@@ -98,7 +154,7 @@
       </svg>
       <span id="apkBtnText">Download Note Studio APK</span>
     </a>
-    <div class="apk-meta" id="apkMeta">Direct APK download for Android</div>
+    <div class="apk-meta" id="apkMeta">Checking latest public APK...</div>
 
     <div class="footer">
       <div>Developed by <strong>Anshul Yadav</strong></div>
@@ -120,6 +176,9 @@
     const titleEl = document.getElementById("title");
     const descEl = document.getElementById("desc");
     const metaBox = document.getElementById("metaBox");
+    const previewWrap = document.getElementById("previewWrap");
+    const previewTitle = document.getElementById("previewTitle");
+    const previewBody = document.getElementById("previewBody");
     const openBtn = document.getElementById("openBtn");
     const downloadNsBtn = document.getElementById("downloadNsBtn");
 
@@ -142,6 +201,64 @@
       return window.location.href;
     }
 
+    async function decodeQuickNotePreview(rawHash) {
+      const b64url = (rawHash || "").replace(/^#/, "").trim();
+      if (!b64url) return null;
+      try {
+        let b64 = b64url.replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+
+        async function inflate(fmt) {
+          if (typeof DecompressionStream === "undefined") return null;
+          try {
+            const ds = new DecompressionStream(fmt);
+            const stream = new Blob([bytes]).stream().pipeThrough(ds);
+            return await new Response(stream).text();
+          } catch (_) {
+            return null;
+          }
+        }
+
+        let decoded = await inflate("deflate");
+        if (!decoded) decoded = await inflate("deflate-raw");
+        if (!decoded) decoded = await inflate("gzip");
+        if (!decoded) decoded = new TextDecoder().decode(bytes);
+        if (!decoded) return null;
+
+        try {
+          const parsed = JSON.parse(decoded);
+          const src = (parsed && typeof parsed.note === "object" && parsed.note) ? parsed.note : parsed;
+          const noteTitle = String(src.title || src.t || src.name || src.n || "").trim();
+          const noteBody = String(src.content || src.c || src.body || src.b || src.text || "").trim();
+          if (!noteTitle && !noteBody) return null;
+          return { title: noteTitle, body: noteBody };
+        } catch (_) {
+          const clean = decoded.trim();
+          return clean ? { title: "", body: clean } : null;
+        }
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function renderBlurredPreview(noteTitle, noteBody) {
+      const cleanBody = (noteBody || "")
+        .replace(/<!--[\s\S]*?-->/g, "")
+        .replace(/\r\n/g, "\n")
+        .trim()
+        .slice(0, 650);
+      if (!noteTitle && !cleanBody) return;
+      if (noteTitle) {
+        previewTitle.textContent = noteTitle;
+        previewTitle.classList.remove("hidden");
+      }
+      previewBody.textContent = cleanBody || "Open in Note Studio to view full note content.";
+      previewWrap.classList.remove("hidden");
+    }
+
     if (exp && Number(exp) < Date.now()) {
       badgeEl.textContent = "Link Expired";
       titleEl.textContent = "This note link has expired";
@@ -159,7 +276,11 @@
       metaBox.classList.remove("hidden");
       addMetaRow("Type", "Quick Note (Instant Link)");
       if (by) addMetaRow("Shared by", by);
+      if (exp) addMetaRow("Expires", new Date(Number(exp)).toLocaleString());
       openBtn.href = buildAppOpenHref();
+      decodeQuickNotePreview(hash).then(res => {
+        if (res) renderBlurredPreview(res.title, res.body);
+      });
     } else {
       badgeEl.textContent = "Note Studio";
       titleEl.textContent = "Get Note Studio for Android";
@@ -167,26 +288,45 @@
       openBtn.classList.add("hidden");
     }
 
-    // Dynamically load latest direct APK download link from update.json
-    fetch("update.json?t=" + Date.now(), { cache: "no-store" })
-      .then(r => r.ok ? r.json() : null)
-      .then(data => {
-        if (!data) return;
-        const apkBtn = document.getElementById("apkBtn");
-        if (data.apkUrl && data.apkUrl.trim()) {
+    (async function resolveApkLink() {
+      const apkBtn = document.getElementById("apkBtn");
+      const apkBtnText = document.getElementById("apkBtnText");
+      const apkMeta = document.getElementById("apkMeta");
+      try {
+        const relRes = await fetch("https://api.github.com/repos/anxul-and-ups/note-studio-web/releases/latest", {
+          headers: { "Accept": "application/vnd.github+json" },
+          cache: "no-store"
+        });
+        if (relRes.ok) {
+          const rel = await relRes.json();
+          const apk = (rel.assets || []).find(a => /\.apk$/i.test(a.name));
+          if (apk && apk.browser_download_url) {
+            const ver = (rel.tag_name || "").replace(/^v/i, "");
+            const mb = (apk.size / (1024 * 1024)).toFixed(1) + " MB";
+            apkBtn.href = apk.browser_download_url;
+            apkBtnText.textContent = ver ? ("Download Note Studio v" + ver) : "Download Note Studio APK";
+            apkMeta.textContent = "Direct APK download • " + (ver ? ("v" + ver + " • ") : "") + mb;
+            return;
+          }
+        }
+      } catch (_) {}
+
+      try {
+        const uRes = await fetch("update.json?t=" + Date.now(), { cache: "no-store" });
+        const data = uRes.ok ? await uRes.json() : null;
+        if (data && data.isLive && data.apkUrl && data.apkUrl.trim()) {
           apkBtn.href = data.apkUrl.trim();
+          if (data.versionName) apkBtnText.textContent = "Download Note Studio v" + data.versionName;
+          const parts = [data.versionName ? ("v" + data.versionName) : "", data.apkSize || ""].filter(Boolean);
+          apkMeta.textContent = parts.length ? ("Direct APK download • " + parts.join(" • ")) : "Direct APK download for Android";
+          return;
         }
-        if (data.versionName) {
-          document.getElementById("apkBtnText").textContent = "Download Note Studio v" + data.versionName;
-        }
-        const parts = [];
-        if (data.versionName) parts.push("v" + data.versionName);
-        if (data.apkSize) parts.push(data.apkSize);
-        if (parts.length) {
-          document.getElementById("apkMeta").textContent = "Direct APK download • " + parts.join(" • ");
-        }
-      })
-      .catch(() => {});
+      } catch (_) {}
+
+      apkBtn.href = "index.html";
+      apkBtnText.textContent = "Visit Note Studio Website";
+      apkMeta.textContent = "Public APK release is being published — check back shortly";
+    })();
   </script>
 </body>
 </html>
