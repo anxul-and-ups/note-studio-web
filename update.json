@@ -1,17 +1,18 @@
 {
   "isLive": true,
-  "versionCode": 2,
-  "versionName": "1.1",
+  "versionCode": 3,
+  "versionName": "1.2",
   "releaseDate": "2026-12-25",
   "apkUrl": "https://github.com/anxul-and-ups/note-studio-web/releases/latest/download/NoteStudio.apk",
-  "apkSize": "20 MB",
+  "apkSize": "20.3 MB",
   "forceUpdate": false,
   "minSupportedVersionCode": 1,
   "changelog": [
-    "Initial public release of Note Studio",
-    "Local-first rich editor with tables, checklists, code blocks, and PDF export",
-    "Bring-Your-Own-Key AI Agent workspace with multi-provider support",
-    "Encrypted .ns backup, optional Google Drive sync, and hybrid note sharing"
+    "What's New in Note Studio",
+    "• Smart 24h Share Links: Active share links are now saved for 24 hours with a live expiry countdown—no duplicate links if you accidentally go back.",
+    "• Share & Save QR Codes: Every shared note link now generates a clean, scannable QR code with one-tap Save to Gallery and Share QR options.",
+    "• Seamless Link Opening: Shared links and QR codes open directly inside Note Studio if installed, or redirect smoothly to the download page if not.",
+    "• In-App Agent PDF Viewer: PDFs generated in AI Agent Chat now open directly inside Note Studio's built-in PDF viewer instead of external apps."
   ],
   "announcement": ""
 }
