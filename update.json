@@ -1,18 +1,20 @@
 {
   "isLive": true,
-  "versionCode": 3,
-  "versionName": "1.2",
+  "versionCode": 5,
+  "versionName": "1.4",
   "releaseDate": "2026-12-25",
   "apkUrl": "https://github.com/anxul-and-ups/note-studio-web/releases/latest/download/NoteStudio.apk",
   "apkSize": "20.3 MB",
   "forceUpdate": false,
   "minSupportedVersionCode": 1,
   "changelog": [
-    "What's New in Note Studio",
-    "• Smart 24h Share Links: Active share links are now saved for 24 hours with a live expiry countdown—no duplicate links if you accidentally go back.",
-    "• Share & Save QR Codes: Every shared note link now generates a clean, scannable QR code with one-tap Save to Gallery and Share QR options.",
-    "• Seamless Link Opening: Shared links and QR codes open directly inside Note Studio if installed, or redirect smoothly to the download page if not.",
-    "• In-App Agent PDF Viewer: PDFs generated in AI Agent Chat now open directly inside Note Studio's built-in PDF viewer instead of external apps."
+    "Documents sharing upgrade: Direct file share + 24-hour auto-expiring cloud link with QR",
+    "Offline Document Enhancer (Magic Color, Crisp B&W, Auto Clarity) with instant Undo",
+    "Cleaner Agent Sidebar with new Advanced Models screen, capability routing & free Gemini auto-switch",
+    "Smooth Mic focus mode with blur backdrop, ripple & 60fps recording waves in Chat & Editor",
+    "Security upgrades: API Room PIN lock & Hidden Vault image thumbnail gallery with zoom and swipe",
+    "Cleaner compact Settings layout & new Contact Us 3D flip cards",
+    "Faster streaming .ns backup & parallel Google Drive folder sync"
   ],
   "announcement": ""
 }
