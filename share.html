@@ -195,8 +195,15 @@
     function buildAppOpenHref() {
       const isAndroid = /Android/i.test(navigator.userAgent);
       if (isAndroid) {
-        const clean = window.location.host + window.location.pathname + window.location.search + window.location.hash;
-        return "intent://" + clean + "#Intent;scheme=https;package=com.aistudio.aunotes.mstrly;end";
+        const q = new URLSearchParams(window.location.search);
+        const rawHash = window.location.hash ? window.location.hash.replace(/^#/, "") : "";
+        if (rawHash && !q.get("p")) {
+          q.set("p", rawHash);
+        }
+        const queryStr = q.toString() ? "?" + q.toString() : "";
+        const clean = window.location.host + window.location.pathname + queryStr;
+        const fallback = encodeURIComponent(window.location.href);
+        return "intent://" + clean + "#Intent;scheme=https;package=com.aistudio.aunotes.mstrly;S.browser_fallback_url=" + fallback + ";end";
       }
       return window.location.href;
     }
@@ -259,6 +266,16 @@
       previewWrap.classList.remove("hidden");
     }
 
+    function tryAutoOpenApp(intentHref) {
+      if (!/Android/i.test(navigator.userAgent)) return;
+      const attemptKey = "ns_auto_open_" + window.location.href;
+      try {
+        if (sessionStorage.getItem(attemptKey)) return;
+        sessionStorage.setItem(attemptKey, "1");
+      } catch (_) {}
+      setTimeout(() => { window.location.href = intentHref; }, 120);
+    }
+
     if (exp && Number(exp) < Date.now()) {
       badgeEl.textContent = "Link Expired";
       titleEl.textContent = "This note link has expired";
@@ -269,18 +286,22 @@
       addMetaRow("Type", "Cloud Note (.ns via Drive)");
       if (by) addMetaRow("Shared by", by);
       if (exp) addMetaRow("Expires", new Date(Number(exp)).toLocaleString());
-      openBtn.href = buildAppOpenHref();
+      const appHref = buildAppOpenHref();
+      openBtn.href = appHref;
       downloadNsBtn.href = "https://drive.google.com/uc?export=download&id=" + encodeURIComponent(driveId);
       downloadNsBtn.classList.remove("hidden");
+      tryAutoOpenApp(appHref);
     } else if (hash && hash.length > 1) {
       metaBox.classList.remove("hidden");
       addMetaRow("Type", "Quick Note (Instant Link)");
       if (by) addMetaRow("Shared by", by);
       if (exp) addMetaRow("Expires", new Date(Number(exp)).toLocaleString());
-      openBtn.href = buildAppOpenHref();
+      const appHref = buildAppOpenHref();
+      openBtn.href = appHref;
       decodeQuickNotePreview(hash).then(res => {
         if (res) renderBlurredPreview(res.title, res.body);
       });
+      tryAutoOpenApp(appHref);
     } else {
       badgeEl.textContent = "Note Studio";
       titleEl.textContent = "Get Note Studio for Android";
