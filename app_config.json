@@ -1,0 +1,62 @@
+{
+  "updatedAt": "2026-12-27",
+  "contacts": [
+    {
+      "id": "github",
+      "platform": "GitHub",
+      "handle": "anxul-and-ups",
+      "url": "https://github.com/anxul-and-ups",
+      "accent": "#6E7681",
+      "imageUrl": "",
+      "enabled": true
+    },
+    {
+      "id": "telegram",
+      "platform": "Telegram",
+      "handle": "@notes_studio",
+      "url": "https://t.me/notes_studio",
+      "accent": "#2CA5E0",
+      "imageUrl": "",
+      "enabled": true
+    },
+    {
+      "id": "instagram",
+      "platform": "Instagram",
+      "handle": "@anxull.exe",
+      "url": "https://instagram.com/anxull.exe",
+      "accent": "#E1306C",
+      "imageUrl": "",
+      "enabled": true
+    },
+    {
+      "id": "gmail",
+      "platform": "Gmail",
+      "handle": "notestudio.official@gmail.com",
+      "url": "mailto:notestudio.official@gmail.com",
+      "accent": "#EA4335",
+      "imageUrl": "",
+      "enabled": true
+    }
+  ],
+  "apiGuide": {
+    "apiKeyUrl": "https://aistudio.google.com/app/apikey",
+    "steps": [
+      {
+        "caption": "Step 1: Open Google AI Studio & tap Create API key",
+        "imageUrl": ""
+      },
+      {
+        "caption": "Step 2: Enter key details & confirm",
+        "imageUrl": ""
+      },
+      {
+        "caption": "Step 3: Copy your Gemini API key",
+        "imageUrl": ""
+      },
+      {
+        "caption": "Step 4: Return here \u2014 Note Studio auto-detects & activates Vexa",
+        "imageUrl": ""
+      }
+    ]
+  }
+}
