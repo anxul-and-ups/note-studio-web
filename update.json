@@ -1,20 +1,19 @@
 {
   "isLive": true,
-  "versionCode": 5,
-  "versionName": "1.4",
-  "releaseDate": "2026-12-25",
+  "versionCode": 6,
+  "versionName": "1.5",
+  "releaseDate": "2026-12-27",
   "apkUrl": "https://github.com/anxul-and-ups/note-studio-web/releases/latest/download/NoteStudio.apk",
-  "apkSize": "20.3 MB",
+  "apkSize": "10.5 MB",
   "forceUpdate": false,
   "minSupportedVersionCode": 1,
   "changelog": [
-    "Documents sharing upgrade: Direct file share + 24-hour auto-expiring cloud link with QR",
-    "Offline Document Enhancer (Magic Color, Crisp B&W, Auto Clarity) with instant Undo",
-    "Cleaner Agent Sidebar with new Advanced Models screen, capability routing & free Gemini auto-switch",
-    "Smooth Mic focus mode with blur backdrop, ripple & 60fps recording waves in Chat & Editor",
-    "Security upgrades: API Room PIN lock & Hidden Vault image thumbnail gallery with zoom and swipe",
-    "Cleaner compact Settings layout & new Contact Us 3D flip cards",
-    "Faster streaming .ns backup & parallel Google Drive folder sync"
+    "Vexa Live Voice stability upgrade: better hearing, no stalls, close-range voice gate & fixed AI Chat live connection",
+    "Thinking & Coding model slot in Advanced Models (keep Gemini for tool calling, pick any model for deep coding/reasoning)",
+    "Pencil drawing fixes: auto-commit on Save/Back and reliable rendering in Read Mode & PDF exports",
+    "Cleaner Hinglish/English live mic dictation with pulsing MIC LIVE status pill",
+    "4-step API Key Guide with clipboard auto-detect, live-synced Contact Us cards & redesigned obsidian launch splash",
+    "Removed noisy scroll tick sound on note cards - crisp tap audio only on major navigation"
   ],
   "announcement": ""
 }
