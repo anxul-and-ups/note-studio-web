@@ -1,19 +1,17 @@
 {
   "isLive": true,
-  "versionCode": 6,
-  "versionName": "1.5",
-  "releaseDate": "2026-12-27",
+  "versionCode": 7,
+  "versionName": "1.6",
+  "releaseDate": "2026-12-31",
   "apkUrl": "https://github.com/anxul-and-ups/note-studio-web/releases/latest/download/NoteStudio.apk",
-  "apkSize": "10.5 MB",
+  "apkSize": "10.8 MB",
   "forceUpdate": false,
   "minSupportedVersionCode": 1,
   "changelog": [
-    "Vexa Live Voice stability upgrade: better hearing, no stalls, close-range voice gate & fixed AI Chat live connection",
-    "Thinking & Coding model slot in Advanced Models (keep Gemini for tool calling, pick any model for deep coding/reasoning)",
-    "Pencil drawing fixes: auto-commit on Save/Back and reliable rendering in Read Mode & PDF exports",
-    "Cleaner Hinglish/English live mic dictation with pulsing MIC LIVE status pill",
-    "4-step API Key Guide with clipboard auto-detect, live-synced Contact Us cards & redesigned obsidian launch splash",
-    "Removed noisy scroll tick sound on note cards - crisp tap audio only on major navigation"
+    "Full-width inline multi-tables at cursor with free typing below tables",
+    "Alight Motion style Copy, Duplicate, and Paste layer controls for tables and copy boxes",
+    "Pay-as-you-listen chunked AI Note Reader with live word highlight and auto-scroll",
+    "Fixed AI Chat Sending-before-Thinking flow and major security, PIN, export & stability upgrades"
   ],
   "announcement": ""
 }
