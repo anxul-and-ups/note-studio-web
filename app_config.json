@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-31",
   "contacts": [
     {
       "id": "github",
@@ -58,5 +58,13 @@
         "imageUrl": ""
       }
     ]
+  },
+  "announcement": {
+    "id": "maint_update_2026_12_31",
+    "enabled": true,
+    "title": "App Under Maintenance — Major Update Coming",
+    "message": "Note Studio is currently under maintenance as we prepare a major upgrade. This update brings a full Knowledge Update, improved Vexa Cursor Sync, and critical bug fixes across the app. Thank you for your patience — stay tuned!",
+    "countdownSeconds": 5,
+    "buttonLabel": "Got it"
   }
 }
